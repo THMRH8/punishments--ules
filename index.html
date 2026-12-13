@@ -1017,10 +1017,32 @@
       applyAccentColor(hex);
     }
 
+    function readRolesFromEditor() {
+      return [...document.querySelectorAll('#rolesEditorList .role-row')].map(row => ({
+        color: row.querySelector('.role-color').value,
+        name: row.querySelector('.role-name').value,
+        icon: row.querySelector('.role-icon').value,
+      }));
+    }
+
+    function moveRoleRow(index, direction) {
+      const roles = readRolesFromEditor();
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= roles.length) return;
+      const temp = roles[index];
+      roles[index] = roles[targetIndex];
+      roles[targetIndex] = temp;
+      renderRolesEditorList(roles);
+    }
+
     function renderRolesEditorList(roles) {
       const container = document.getElementById('rolesEditorList');
       container.innerHTML = roles.map((r, idx) => `
         <div class="role-row flex flex-wrap sm:flex-nowrap items-center gap-2 bg-trg-850 border border-white/10 rounded-xl p-2.5" data-idx="${idx}">
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="moveRoleRow(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="تحريك للأعلى" class="px-2 py-1.5 rounded-lg text-xs font-black bg-trg-950 text-slate-200 hover:text-white border border-white/10 disabled:opacity-30 disabled:pointer-events-none">↑</button>
+            <button type="button" onclick="moveRoleRow(${idx}, 1)" ${idx === roles.length - 1 ? 'disabled' : ''} title="تحريك للأسفل" class="px-2 py-1.5 rounded-lg text-xs font-black bg-trg-950 text-slate-200 hover:text-white border border-white/10 disabled:opacity-30 disabled:pointer-events-none">↓</button>
+          </div>
           <input type="color" value="${escapeHtml(r.color || '#22c55e')}" class="role-color w-9 h-9 rounded-lg bg-trg-950 border border-white/15 cursor-pointer shrink-0" />
           <input type="text" value="${escapeHtml(r.name || '')}" placeholder="اسم الرتبة" class="role-name flex-1 bg-trg-950 text-white border border-white/15 rounded-lg px-3 py-1.5 text-xs font-bold outline-none" />
           <input type="text" value="${escapeHtml(r.icon || '')}" placeholder="إيموجي" class="role-icon w-20 bg-trg-950 text-white border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-center outline-none" />
@@ -1030,26 +1052,20 @@
     }
 
     function addRoleRow() {
-      const container = document.getElementById('rolesEditorList');
-      const row = document.createElement('div');
-      row.className = 'role-row flex flex-wrap sm:flex-nowrap items-center gap-2 bg-trg-850 border border-white/10 rounded-xl p-2.5';
-      row.innerHTML = `
-        <input type="color" value="#4ade80" class="role-color w-9 h-9 rounded-lg bg-trg-950 border border-white/15 cursor-pointer shrink-0" />
-        <input type="text" value="" placeholder="اسم الرتبة الجديدة" class="role-name flex-1 bg-trg-950 text-white border border-white/15 rounded-lg px-3 py-1.5 text-xs font-bold outline-none" />
-        <input type="text" value="" placeholder="إيموجي" class="role-icon w-20 bg-trg-950 text-white border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-center outline-none" />
-        <button type="button" onclick="this.parentElement.remove()" title="حذف الرتبة" class="px-2.5 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-trg-750">✕</button>
-      `;
-      container.appendChild(row);
+      const roles = readRolesFromEditor();
+      roles.push({ color: '#4ade80', name: '', icon: '' });
+      renderRolesEditorList(roles);
     }
 
     function handleCustomizeSubmit(e) {
       e.preventDefault();
-      const rows = [...document.querySelectorAll('#rolesEditorList .role-row')];
-      const roles = rows.map(row => ({
-        color: row.querySelector('.role-color').value,
-        name: row.querySelector('.role-name').value.trim(),
-        icon: row.querySelector('.role-icon').value.trim(),
-      })).filter(r => r.name !== '');
+      const roles = readRolesFromEditor()
+        .map(r => ({
+          color: r.color,
+          name: (r.name || '').trim(),
+          icon: (r.icon || '').trim(),
+        }))
+        .filter(r => r.name !== '');
 
       profileData = {
         displayName: document.getElementById('custName').value.trim() || INITIAL_PROFILE.displayName,
@@ -1230,12 +1246,4 @@
       }, 2200);
     }
 
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      const div = document.createElement('div');
-      div.textContent = String(str);
-      return div.innerHTML;
-    }
-  </script>
-</body>
-</html>
+    function esca
