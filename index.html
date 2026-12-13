@@ -8,12 +8,10 @@
   <link rel="shortcut icon" type="image/webp" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
   <link rel="apple-touch-icon" href="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024" />
 
-  <!-- خطوط عربية وتقنية واضحة -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Tajawal:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,13 +31,6 @@
               800: '#15241c',
               750: '#1d3126',
             },
-            neon: {
-              300: 'var(--accent-300)',
-              400: 'var(--accent-400)',
-              500: 'var(--accent-500)',
-              600: 'var(--accent-500)',
-              700: 'var(--accent-500)',
-            },
           },
         },
       },
@@ -47,22 +38,20 @@
   </script>
 
   <style>
-    /* متغيرات اللون الرئيسي الديناميكية لكامل الواجهة */
     :root {
       --accent-500: #22c55e;
       --accent-400: #4ade80;
       --accent-300: #86efac;
-      --accent-glow: rgba(34, 197, 94, 0.36);
-      --accent-bg: rgba(34, 197, 94, 0.14);
-      --accent-border: rgba(74, 222, 128, 0.38);
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-border: rgba(74, 222, 128, 0.35);
+      --accent-glow: rgba(34, 197, 94, 0.32);
     }
 
-    /* خلفية Triggers الفحمية الداكنة مع الخطوط القطرية وتوهج اللون الرئيسي */
     body {
       background-color: #050806;
       background-image:
-        radial-gradient(circle at 82% 10%, var(--accent-bg) 0%, transparent 46%),
-        radial-gradient(circle at 14% 55%, rgba(16, 185, 129, 0.10) 0%, transparent 52%),
+        radial-gradient(circle at 82% 10%, var(--accent-soft) 0%, transparent 45%),
+        radial-gradient(circle at 14% 55%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
         repeating-linear-gradient(
           -45deg,
           rgba(74, 222, 128, 0.03) 0px,
@@ -72,131 +61,96 @@
         );
     }
 
-    /* شريط مائل مستوحى من واجهة Triggers */
     .trg-slash-bar {
       background-image: repeating-linear-gradient(
         -55deg,
-        var(--accent-400) 0px,
-        var(--accent-400) 4px,
+        var(--accent-border) 0px,
+        var(--accent-border) 4px,
         transparent 4px,
         transparent 10px
       );
-      opacity: 0.36;
     }
 
-    .trg-accent-btn {
+    .accent-text { color: var(--accent-400); }
+    .accent-text-light { color: var(--accent-300); }
+    .accent-btn {
       background-color: var(--accent-500);
-      box-shadow: 0 10px 22px -6px var(--accent-glow);
+      color: #050806;
     }
-    .trg-accent-btn:hover {
+    .accent-btn:hover {
       background-color: var(--accent-400);
     }
-
-    .trg-accent-text {
-      color: var(--accent-400);
-    }
-
-    .trg-accent-border {
+    .accent-pill {
+      background-color: var(--accent-soft);
+      color: var(--accent-300);
       border-color: var(--accent-border);
     }
-
-    .trg-avatar-ring {
+    .accent-ring {
       border-color: var(--accent-400);
       box-shadow: 0 0 28px var(--accent-glow);
     }
 
-    /* شريط تمرير مخصص */
     ::-webkit-scrollbar {
       width: 8px;
       height: 8px;
     }
-    ::-webkit-scrollbar-track {
-      background: #050806;
-    }
+    ::-webkit-scrollbar-track { background: #050806; }
     ::-webkit-scrollbar-thumb {
       background: #1d3126;
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-500);
-    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-500); }
 
     @keyframes cardFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .card-enter {
-      animation: cardFadeIn 0.2s ease-out forwards;
-    }
+    .card-enter { animation: cardFadeIn 0.2s ease-out forwards; }
   </style>
 </head>
-<body class="text-slate-100 font-sans min-h-screen flex flex-col selection:bg-neon-500 selection:text-trg-950">
+<body class="text-slate-100 font-sans min-h-screen flex flex-col">
 
-  <!-- الشريط العلوي بطابع Triggers / TRG وهوية TG| ThMrH [250] -->
-  <header class="sticky top-0 z-30 bg-trg-900/95 backdrop-blur-md border-b trg-accent-border shadow-xl shadow-black/60">
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-30 bg-trg-900/95 backdrop-blur-md border-b border-white/10 shadow-xl shadow-black/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3.5">
 
-        <!-- شعار TG المتحرك + التنقل -->
         <div class="flex flex-wrap items-center justify-between lg:justify-start gap-3">
           <a href="#top" class="flex items-center gap-3 group">
-            <div class="w-11 h-11 rounded-xl bg-trg-850 border trg-accent-border flex items-center justify-center overflow-hidden shadow-lg transition-all">
+            <div class="w-11 h-11 rounded-xl bg-trg-850 border border-white/15 flex items-center justify-center overflow-hidden shadow-lg">
               <img
-                id="headerAvatarImg"
+                id="headerAvatar"
                 src="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024"
-                alt="TG| ThMrH [250]"
-                onerror="this.src='https://placehold.co/64x64/050806/4ade80?text=TRG'"
+                alt="Avatar"
                 class="w-full h-full object-cover"
               />
             </div>
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-base sm:text-lg font-black tracking-wide trg-accent-text font-cairo">Triggers</span>
-                <span class="px-2 py-0.5 rounded-md text-[11px] font-mono font-extrabold bg-trg-850 text-neon-300 border trg-accent-border">
-                  TRG
-                </span>
+                <span id="headerBrand" class="text-base sm:text-lg font-black tracking-wide accent-text font-cairo">Triggers</span>
+                <span id="headerTag" class="px-2 py-0.5 rounded-md text-[11px] font-mono font-extrabold accent-pill border">TRG</span>
               </div>
               <p class="text-[11px] font-bold text-slate-400">
-                <span id="headerName" class="text-neon-300 font-mono">TG| ThMrH [250]</span> • <span id="headerHandle" class="font-mono text-slate-300">9u9y</span>
+                <span id="headerUser" class="accent-text-light font-mono">TG| ThMrH [250]</span> • <span id="headerCode" class="font-mono text-slate-300">9u9y</span>
               </p>
             </div>
           </a>
 
           <nav aria-label="تنقل البوابة" class="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onclick="scrollToSection('heroSection')"
-              class="trg-accent-btn px-3 py-1.5 rounded-lg text-xs font-extrabold text-trg-950 transition-all"
-            >
+            <button type="button" onclick="scrollToSection('heroSection')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold accent-btn transition-all">
               /// الرئيسية
             </button>
-            <button
-              type="button"
-              onclick="scrollToSection('rulesSection')"
-              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-trg-850 hover:bg-trg-750 text-slate-200 hover:text-neon-300 border trg-accent-border transition-all"
-            >
+            <button type="button" onclick="scrollToSection('rulesSection')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-trg-850 hover:bg-trg-750 text-slate-200 border border-white/10 transition-all">
               القوانين
             </button>
           </nav>
         </div>
 
-        <!-- شارة Triggers Management وأزرار الإدارة والتخصيص -->
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-extrabold bg-trg-850 text-neon-300 border trg-accent-border">
-            <span class="w-2 h-2 rounded-full bg-neon-400 animate-pulse"></span>
-            <span id="headerBadge">Triggers Management</span>
-          </span>
-
           <button
             type="button"
             onclick="openCustomizeModal()"
-            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 text-neon-300 hover:text-white border trg-accent-border text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition-all active:scale-95"
+            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 accent-text-light border border-white/15 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition-all active:scale-95"
           >
             <span>🎨 تعديل الهوية واللون والرتب</span>
           </button>
@@ -204,7 +158,7 @@
           <button
             type="button"
             onclick="openAddModal()"
-            class="trg-accent-btn inline-flex items-center justify-center gap-1.5 text-trg-950 text-xs sm:text-sm font-black px-4 py-2 rounded-xl transition-all active:scale-95"
+            class="inline-flex items-center justify-center gap-1.5 accent-btn text-xs sm:text-sm font-black px-4 py-2 rounded-xl transition-all shadow-lg active:scale-95"
           >
             <span>+ إضافة مخالفة</span>
           </button>
@@ -212,95 +166,74 @@
           <button
             type="button"
             onclick="openResetModal()"
-            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 text-slate-200 hover:text-white border trg-accent-border text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all active:scale-95"
+            class="inline-flex items-center justify-center gap-1.5 bg-trg-850 hover:bg-trg-750 text-slate-200 hover:text-white border border-white/15 text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl transition-all active:scale-95"
           >
             <span>↺ استعادة الافتراضي</span>
           </button>
         </div>
 
       </div>
-
-      <!-- شريط مائل جمالي -->
-      <div class="trg-slash-bar h-2 w-full rounded-full mt-3"></div>
+      <div class="trg-slash-bar h-2 w-full rounded-full mt-3 opacity-80"></div>
     </div>
   </header>
 
   <!-- المحتوى الرئيسي -->
   <main id="top" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-    <!-- بطاقة الهوية والرتب والإحصائيات بطابع Triggers / TRG -->
-    <section id="heroSection" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-trg-900 via-trg-850 to-trg-950 border trg-accent-border p-5 sm:p-7 shadow-2xl shadow-black/70">
+    <!-- بطاقة الهوية والرتب والإحصائيات -->
+    <section id="heroSection" class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-trg-900 via-trg-850 to-trg-950 border border-white/15 p-5 sm:p-7 shadow-2xl">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
 
-        <!-- الشعار المتحرك والهوية والرتب والشارات مع مسافات متوازنة -->
-        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6 sm:gap-8">
-          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-trg-950/90 border-2 trg-avatar-ring flex items-center justify-center shrink-0 mb-2 sm:mb-0">
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-6">
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-trg-950/90 border-2 accent-ring flex items-center justify-center shrink-0">
             <img
-              id="heroAvatarImg"
+              id="heroAvatar"
               src="https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024"
-              alt="TG| ThMrH [250]"
-              onerror="this.src='https://placehold.co/128x128/050806/4ade80?text=TRG'"
+              alt="Avatar"
               class="w-full h-full rounded-full object-cover"
             />
-            <span class="trg-accent-btn absolute -bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-mono font-extrabold text-trg-950 shadow">
+            <span id="heroBadgeTag" class="absolute -bottom-2 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold accent-btn shadow">
               TRG
             </span>
           </div>
 
-          <div class="space-y-2.5 min-w-0">
+          <div class="space-y-2.5">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-extrabold bg-trg-950/90 text-neon-300 border trg-accent-border">
-                <span>⚡</span>
-                <span id="heroBadge">Triggers Management</span>
+              <span id="heroRoleBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-lg text-xs font-extrabold accent-pill border">
+                <span>⚡ Triggers Management</span>
               </span>
-              <span id="heroHandle" class="px-2.5 py-1 rounded-lg text-xs font-mono font-extrabold bg-trg-950 text-slate-200 border trg-accent-border">
+              <span id="heroCodeBadge" class="px-2.5 py-1 rounded-lg text-xs font-mono font-extrabold bg-trg-950 text-slate-200 border border-white/15">
                 9u9y
               </span>
-              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-trg-950/90 text-slate-200 border border-slate-700/80">
+              <span id="heroCheckpoint" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-extrabold bg-trg-950/90 text-slate-200 border border-slate-700/80">
                 <span>🚩 Checkpoint 2026</span>
                 <span class="text-slate-400 font-semibold hidden sm:inline">• Discover your stats</span>
               </span>
             </div>
 
-            <h1 class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight leading-snug">
-              <span id="heroName">TG| ThMrH [250]</span>
-              <span id="heroSubtitle" class="trg-accent-text font-cairo text-xl sm:text-2xl font-black mr-1">— بوابة المحاسبات الإدارية</span>
+            <h1 class="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">
+              <span id="heroDisplayName">TG| ThMrH [250]</span>
+              <span id="heroPortalTitle" class="accent-text font-cairo text-xl sm:text-2xl font-black">— بوابة المحاسبات الإدارية</span>
             </h1>
 
-            <!-- شارات الملف التعريفي -->
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono font-bold">
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-red-500/40 text-red-400">🖥️</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-orange-500/40 text-orange-400">🌀</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-pink-500/40 text-pink-400">▲</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-violet-500/40 text-violet-300">📺</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-blue-500/40 text-blue-400">🎮</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-rose-500/40 text-rose-400">⚔️</span>
-              <span class="px-2 py-0.5 rounded-md bg-trg-950/90 border border-slate-700 text-slate-300">+2</span>
-            </div>
-
-            <!-- الرتب بألوانها -->
-            <div id="rolesList" class="flex flex-wrap items-center gap-2 pt-1 text-xs font-extrabold"></div>
+            <div id="rolesContainer" class="flex flex-wrap items-center gap-2 pt-1 text-xs font-extrabold"></div>
           </div>
         </div>
 
-        <!-- مربعات العدادات الحية -->
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
-          <div class="bg-trg-950/85 border trg-accent-border rounded-2xl px-4 py-3 text-center min-w-[125px]">
-            <div id="liveTotal" class="text-xl sm:text-2xl font-black font-mono trg-accent-text">44</div>
+          <div class="bg-trg-950/85 border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveTotal" class="text-xl sm:text-2xl font-black font-mono accent-text">44</div>
             <div class="text-[11px] font-bold text-slate-300 mt-0.5">إجمالي المخالفات</div>
           </div>
-
-          <div class="bg-trg-950/85 border trg-accent-border rounded-2xl px-4 py-3 text-center min-w-[125px]">
+          <div class="bg-trg-950/85 border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[125px]">
             <div id="liveGeneral" class="text-xl sm:text-2xl font-black font-mono text-white">36</div>
             <div class="text-[11px] font-bold text-slate-300 mt-0.5">قوانين السيرفر</div>
           </div>
-
-          <div class="bg-trg-950/85 border trg-accent-border rounded-2xl px-4 py-3 text-center min-w-[125px]">
-            <div id="liveFight" class="text-xl sm:text-2xl font-black font-mono text-neon-300">8</div>
+          <div class="bg-trg-950/85 border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[125px]">
+            <div id="liveFight" class="text-xl sm:text-2xl font-black font-mono accent-text-light">8</div>
             <div class="text-[11px] font-bold text-slate-300 mt-0.5">فايت ار بي</div>
           </div>
-
-          <div class="bg-trg-950/85 border trg-accent-border rounded-2xl px-4 py-3 text-center min-w-[125px]">
+          <div class="bg-trg-950/85 border border-white/15 rounded-2xl px-4 py-3 text-center min-w-[125px]">
             <div id="liveMute" class="text-xl sm:text-2xl font-black font-mono text-amber-300">16</div>
             <div class="text-[11px] font-bold text-slate-300 mt-0.5">تشمل ميوت</div>
           </div>
@@ -309,149 +242,48 @@
       </div>
     </section>
 
-    <!-- 3 بطاقات تنبيهات إدارية -->
+    <!-- تنبيهات إدارية -->
     <section aria-label="تنبيهات إدارية" class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-      <div class="bg-trg-900/95 border trg-accent-border rounded-2xl p-4 flex items-center gap-3 shadow-md">
-        <span class="w-9 h-9 rounded-xl bg-trg-850 border trg-accent-border trg-accent-text flex items-center justify-center font-black shrink-0">!</span>
-        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
-          يُمنع إحالة السجن أو الميوت إلى الباند أو العكس.
-        </p>
+      <div class="bg-trg-900/95 border border-white/15 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl accent-pill border flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">يُمنع إحالة السجن أو الميوت إلى الباند أو العكس.</p>
       </div>
-
-      <div class="bg-trg-900/95 border trg-accent-border rounded-2xl p-4 flex items-center gap-3 shadow-md">
-        <span class="w-9 h-9 rounded-xl bg-trg-850 border trg-accent-border trg-accent-text flex items-center justify-center font-black shrink-0">!</span>
-        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
-          يجب وضع السبب عند السجن أو الميوت أو الباند.
-        </p>
+      <div class="bg-trg-900/95 border border-white/15 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl accent-pill border flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">يجب وضع السبب عند السجن أو الميوت أو الباند.</p>
       </div>
-
-      <div class="bg-trg-900/95 border trg-accent-border rounded-2xl p-4 flex items-center gap-3 shadow-md">
-        <span class="w-9 h-9 rounded-xl bg-trg-850 border trg-accent-border trg-accent-text flex items-center justify-center font-black shrink-0">!</span>
-        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">
-          أي مخالفة غير مذكورة تُرفع لمسؤولي الباند قبل محاسبة اللاعب.
-        </p>
+      <div class="bg-trg-900/95 border border-white/15 rounded-2xl p-4 flex items-center gap-3 shadow-md">
+        <span class="w-9 h-9 rounded-xl accent-pill border flex items-center justify-center font-black shrink-0">!</span>
+        <p class="text-xs sm:text-sm font-bold text-slate-100 leading-relaxed">أي مخالفة غير مذكورة تُرفع لمسؤولي الباند قبل محاسبة اللاعب.</p>
       </div>
     </section>
 
-    <!-- شريط إعدادات صيغة النسخ الاحترافي السريع -->
-    <section aria-label="إعدادات صيغة النسخ" class="bg-trg-900/95 border trg-accent-border rounded-2xl p-4 shadow-lg space-y-3">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-trg-950 border trg-accent-border text-xs font-extrabold trg-accent-text">
-            <span>📋</span>
-            <span>وضع النسخ:</span>
-          </span>
-
-          <div class="flex flex-wrap items-center gap-1.5" id="copyFormatButtons">
-            <button
-              type="button"
-              data-format="quick_pipe"
-              onclick="setCopyFormat('quick_pipe')"
-              class="copy-fmt-btn trg-accent-btn px-3 py-1.5 rounded-xl text-xs font-black text-trg-950 transition-all"
-            >
-              صيغة سريعة (التهمة | المدة)
-            </button>
-            <button
-              type="button"
-              data-format="admin_cmd"
-              onclick="setCopyFormat('admin_cmd')"
-              class="copy-fmt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-trg-850 text-slate-300 hover:text-neon-300 border trg-accent-border transition-all"
-            >
-              أمر إداري (txAdmin / شات)
-            </button>
-            <button
-              type="button"
-              data-format="discord_block"
-              onclick="setCopyFormat('discord_block')"
-              class="copy-fmt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-trg-850 text-slate-300 hover:text-neon-300 border trg-accent-border transition-all"
-            >
-              قالب ديسكورد منسق
-            </button>
-            <button
-              type="button"
-              data-format="custom"
-              onclick="setCopyFormat('custom')"
-              class="copy-fmt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-trg-850 text-slate-300 hover:text-neon-300 border trg-accent-border transition-all"
-            >
-              ⚙️ تخصيص قالب النسخ
-            </button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 text-xs">
-          <span class="text-slate-400 font-bold shrink-0">معاينة:</span>
-          <code id="copyFormatPreview" dir="rtl" class="px-3 py-1.5 rounded-xl bg-trg-950 border trg-accent-border text-neon-300 font-sans font-bold text-xs break-all">
-            تخريب | سجن 30 دقيقة
-          </code>
-        </div>
-      </div>
-
-      <!-- محرر قالب النسخ المخصص (يظهر عند اختيار تخصيص قالب النسخ) -->
-      <div id="customCopyTemplateBox" class="hidden pt-3 border-t border-slate-800/80 space-y-2.5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <label for="customTemplateInput" class="text-xs font-extrabold text-white">
-            اكتب قالب النسخ المخصص الخاص بك (يُحفظ تلقائياً):
-          </label>
-          <div class="flex flex-wrap items-center gap-1 text-[11px] font-mono">
-            <button type="button" onclick="insertTemplateToken('{التهمة}')" class="px-2 py-0.5 rounded-md bg-trg-950 hover:bg-trg-750 text-neon-300 border trg-accent-border transition-colors">{التهمة}</button>
-            <button type="button" onclick="insertTemplateToken('{المدة}')" class="px-2 py-0.5 rounded-md bg-trg-950 hover:bg-trg-750 text-neon-300 border trg-accent-border transition-colors">{المدة}</button>
-            <button type="button" onclick="insertTemplateToken('{الدقائق}')" class="px-2 py-0.5 rounded-md bg-trg-950 hover:bg-trg-750 text-neon-300 border trg-accent-border transition-colors">{الدقائق}</button>
-            <button type="button" onclick="insertTemplateToken('{الميوت}')" class="px-2 py-0.5 rounded-md bg-trg-950 hover:bg-trg-750 text-amber-300 border border-amber-500/35 transition-colors">{الميوت}</button>
-            <button type="button" onclick="insertTemplateToken('{الملاحظة}')" class="px-2 py-0.5 rounded-md bg-trg-950 hover:bg-trg-750 text-slate-300 border border-slate-700 transition-colors">{الملاحظة}</button>
-          </div>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-2">
-          <input
-            type="text"
-            id="customTemplateInput"
-            oninput="updateCustomCopyTemplate(this.value)"
-            placeholder="{التهمة} | {المدة} {الميوت}"
-            class="flex-1 bg-trg-950 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold outline-none"
-          />
-          <button
-            type="button"
-            onclick="resetCustomCopyTemplate()"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-trg-850 hover:bg-trg-750 text-slate-300 hover:text-white border trg-accent-border shrink-0 transition-all"
-          >
-            استعادة القالب الافتراضي
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- شريط البحث والفلترة والتبويبات -->
-    <section id="rulesSection" class="bg-trg-900/95 border trg-accent-border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+    <!-- البحث والفلترة والتبويبات -->
+    <section id="rulesSection" class="bg-trg-900/95 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-
-        <!-- البحث -->
         <div class="md:col-span-8 relative">
-          <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none trg-accent-text text-sm">
-            🔍
-          </span>
+          <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none accent-text text-sm">🔍</span>
           <input
             type="text"
             id="searchInput"
             oninput="applyFilters()"
             placeholder="ابحث بالاسم، المدة، نوع العقوبة، أو الملاحظة..."
-            class="w-full bg-trg-850 text-white placeholder-slate-500 border trg-accent-border focus:border-neon-400 focus:ring-2 focus:ring-neon-500/20 rounded-xl py-2.5 pr-10 pl-9 text-xs sm:text-sm font-medium outline-none transition-all"
+            class="w-full bg-trg-850 text-white placeholder-slate-500 border border-white/15 focus:border-white/40 rounded-xl py-2.5 pr-10 pl-9 text-xs sm:text-sm font-medium outline-none transition-all"
           />
           <button
             type="button"
             id="clearSearchBtn"
             onclick="clearSearch()"
             title="مسح البحث"
-            class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-neon-400 transition-colors text-xs font-bold"
-          >
-            ✕
-          </button>
+            class="hidden absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 hover:text-white transition-colors text-xs font-bold"
+          >✕</button>
         </div>
 
-        <!-- فلتر المدة -->
         <div class="md:col-span-4">
           <select
             id="durationFilter"
             onchange="applyFilters()"
-            class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl py-2.5 px-3.5 text-xs sm:text-sm font-bold outline-none cursor-pointer transition-all"
+            class="w-full bg-trg-850 text-white border border-white/15 focus:border-white/40 rounded-xl py-2.5 px-3.5 text-xs sm:text-sm font-bold outline-none cursor-pointer transition-all"
           >
             <option value="all">المدة: الكل</option>
             <option value="15">15 دقيقة</option>
@@ -467,53 +299,27 @@
         </div>
       </div>
 
-      <!-- تبويبات التصنيف وعدد النتائج الظاهرة -->
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800/80">
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
         <div class="flex flex-wrap items-center gap-2" id="tabsBar">
-          <button
-            type="button"
-            data-tab="all"
-            onclick="selectTab('all')"
-            class="tab-btn trg-accent-btn px-3.5 py-2 rounded-xl text-xs font-black text-trg-950 transition-all"
-          >
+          <button type="button" data-tab="all" onclick="selectTab('all')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all accent-btn">
             الكل (<span id="tabCountAll">44</span>)
           </button>
-          <button
-            type="button"
-            data-tab="general"
-            onclick="selectTab('general')"
-            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border trg-accent-border"
-          >
+          <button type="button" data-tab="general" onclick="selectTab('general')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-white border border-white/10">
             قوانين السيرفر (<span id="tabCountGeneral">36</span>)
           </button>
-          <button
-            type="button"
-            data-tab="mute"
-            onclick="selectTab('mute')"
-            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border trg-accent-border"
-          >
+          <button type="button" data-tab="mute" onclick="selectTab('mute')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-white border border-white/10">
             تشمل ميوت (<span id="tabCountMute">16</span>)
           </button>
-          <button
-            type="button"
-            data-tab="jail_only"
-            onclick="selectTab('jail_only')"
-            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border trg-accent-border"
-          >
+          <button type="button" data-tab="jail_only" onclick="selectTab('jail_only')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-white border border-white/10">
             سجن فقط (<span id="tabCountJailOnly">19</span>)
           </button>
-          <button
-            type="button"
-            data-tab="fight"
-            onclick="selectTab('fight')"
-            class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-neon-300 hover:bg-trg-750 border trg-accent-border"
-          >
+          <button type="button" data-tab="fight" onclick="selectTab('fight')" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-white border border-white/10">
             فايت ار بي (<span id="tabCountFight">8</span>)
           </button>
         </div>
 
-        <div class="px-3.5 py-1.5 rounded-xl bg-trg-850 border trg-accent-border text-xs font-bold text-slate-300">
-          المعروض: <span id="shownCount" class="trg-accent-text font-mono font-extrabold">44</span>
+        <div class="px-3.5 py-1.5 rounded-xl bg-trg-850 border border-white/15 text-xs font-bold text-slate-300">
+          المعروض: <span id="shownCount" class="accent-text font-mono font-extrabold">44</span>
         </div>
       </div>
     </section>
@@ -522,194 +328,98 @@
     <section id="rulesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
     <!-- رسالة عدم وجود نتائج -->
-    <div id="emptyBox" class="hidden bg-trg-900 border trg-accent-border rounded-2xl p-12 text-center space-y-3">
+    <div id="emptyBox" class="hidden bg-trg-900 border border-white/15 rounded-2xl p-12 text-center space-y-3">
       <div class="text-3xl">🔎</div>
       <h2 class="text-lg font-extrabold text-white font-cairo">لا توجد مخالفات مطابقة لبحثك</h2>
       <p class="text-xs sm:text-sm text-slate-400">جرّب تغيير كلمة البحث أو إعادة ضبط الفلاتر لعرض جميع المخالفات.</p>
-      <button
-        type="button"
-        onclick="resetAllFilters()"
-        class="trg-accent-btn mt-2 inline-flex items-center gap-2 text-trg-950 text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl transition-all"
-      >
+      <button type="button" onclick="resetAllFilters()" class="mt-2 inline-flex items-center gap-2 accent-btn text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl transition-all">
         إعادة ضبط الفلاتر
       </button>
     </div>
 
   </main>
 
-  <!-- التذييل -->
-  <footer class="bg-trg-900/95 border-t trg-accent-border py-4 mt-10">
+  <footer class="bg-trg-900/95 border-t border-white/10 py-4 mt-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <span id="footerBrand" class="font-extrabold trg-accent-text">Triggers / TRG • TG| ThMrH [250]</span>
-      <span>يتم حفظ الإضافات والتعديلات والهوية وصيغة النسخ تلقائياً في المتصفح</span>
+      <span id="footerBrand" class="font-extrabold accent-text">Triggers / TRG • TG| ThMrH [250]</span>
+      <span>يتم حفظ الهوية واللون والرتب والمخالفات تلقائياً في المتصفح</span>
     </div>
   </footer>
 
   <!-- نافذة تعديل الهوية واللون والرتب -->
   <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-trg-900 border trg-accent-border rounded-2xl w-full max-w-2xl shadow-2xl overflow-hidden card-enter max-h-[92vh] flex flex-col">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-trg-850 shrink-0">
-        <h2 class="text-base sm:text-lg font-extrabold text-white font-cairo">🎨 تعديل الهوية واللون والرتب</h2>
-        <button type="button" onclick="closeCustomizeModal()" class="text-slate-400 hover:text-white px-2.5 py-1 rounded-lg hover:bg-trg-750 transition-colors">
-          ✕
-        </button>
+    <div class="bg-trg-900 border border-white/20 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl card-enter">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-trg-850 sticky top-0 z-10">
+        <h2 class="text-base sm:text-lg font-extrabold text-white font-cairo">تعديل الهوية واللون والرتب</h2>
+        <button type="button" onclick="closeCustomizeModal()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-trg-750">✕</button>
       </div>
 
-      <form id="customizeForm" onsubmit="handleCustomizeSubmit(event)" class="p-5 sm:p-6 space-y-5 overflow-y-auto">
-        <!-- 1. بيانات الهوية -->
-        <div class="bg-trg-850/90 border trg-accent-border rounded-2xl p-4 space-y-3.5">
-          <h3 class="text-xs sm:text-sm font-extrabold text-white font-cairo">1. بيانات الهوية</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+      <form id="customizeForm" onsubmit="handleCustomizeSubmit(event)" class="p-6 space-y-6">
+        <div class="space-y-3">
+          <h3 class="text-sm font-black accent-text font-cairo">1. الهوية والبيانات</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label for="custDisplayName" class="block text-xs font-bold text-slate-300 mb-1.5">الاسم المعروض <span class="trg-accent-text">*</span></label>
-              <input
-                type="text"
-                id="custDisplayName"
-                required
-                placeholder="TG| ThMrH [250]"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm font-mono outline-none"
-              />
+              <label for="custName" class="block text-xs font-bold text-slate-300 mb-1">الاسم المعروض</label>
+              <input type="text" id="custName" required class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none" />
             </div>
-
             <div>
-              <label for="custHandle" class="block text-xs font-bold text-slate-300 mb-1.5">الوسم / المعرف</label>
-              <input
-                type="text"
-                id="custHandle"
-                placeholder="9u9y"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm font-mono outline-none"
-              />
+              <label for="custBrand" class="block text-xs font-bold text-slate-300 mb-1">اسم المجتمع / البراند</label>
+              <input type="text" id="custBrand" required class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none" />
             </div>
-
             <div>
-              <label for="custBadgeText" class="block text-xs font-bold text-slate-300 mb-1.5">نص الشارة</label>
-              <input
-                type="text"
-                id="custBadgeText"
-                placeholder="Triggers Management"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-              />
+              <label for="custTag" class="block text-xs font-bold text-slate-300 mb-1">الاختصار (Tag)</label>
+              <input type="text" id="custTag" required class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none font-mono" />
             </div>
-
             <div>
-              <label for="custSubtitleText" class="block text-xs font-bold text-slate-300 mb-1.5">العنوان الفرعي / عنوان الصفحة</label>
-              <input
-                type="text"
-                id="custSubtitleText"
-                placeholder="بوابة المحاسبات الإدارية"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-              />
+              <label for="custCode" class="block text-xs font-bold text-slate-300 mb-1">الرمز الجانبي</label>
+              <input type="text" id="custCode" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none font-mono" />
             </div>
-
+            <div>
+              <label for="custRoleBadge" class="block text-xs font-bold text-slate-300 mb-1">شارة الإدارة</label>
+              <input type="text" id="custRoleBadge" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label for="custPortalTitle" class="block text-xs font-bold text-slate-300 mb-1">عنوان البوابة</label>
+              <input type="text" id="custPortalTitle" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none" />
+            </div>
             <div class="sm:col-span-2">
-              <label for="custAvatarUrl" class="block text-xs font-bold text-slate-300 mb-1.5">رابط صورة الشعار / الأفاتار</label>
-              <input
-                type="url"
-                id="custAvatarUrl"
-                placeholder="https://..."
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm font-mono outline-none"
-              />
+              <label for="custAvatar" class="block text-xs font-bold text-slate-300 mb-1">رابط الصورة الشخصية / الشعار</label>
+              <input type="url" id="custAvatar" required class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2 text-sm outline-none font-mono" />
             </div>
           </div>
         </div>
 
-        <!-- 2. لون السمة الرئيسي -->
-        <div class="bg-trg-850/90 border trg-accent-border rounded-2xl p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <label for="custAccentColor" class="text-xs sm:text-sm font-extrabold text-white font-cairo">2. لون السمة الرئيسي</label>
-            <div class="flex items-center gap-2">
-              <span id="custAccentHex" class="text-xs font-mono font-bold trg-accent-text bg-trg-950 px-2.5 py-1 rounded-lg border trg-accent-border">#22c55e</span>
-              <input
-                type="color"
-                id="custAccentColor"
-                value="#22c55e"
-                oninput="previewAccentColor(this.value)"
-                class="w-9 h-9 rounded-lg cursor-pointer bg-trg-950 border trg-accent-border p-0.5"
-              />
-            </div>
-          </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="previewAccentColor('#22c55e')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-emerald-500/40 text-emerald-300 hover:bg-trg-750">🟢 زمردي</button>
-            <button type="button" onclick="previewAccentColor('#06b6d4')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-cyan-500/40 text-cyan-300 hover:bg-trg-750">🩵 سماوي</button>
-            <button type="button" onclick="previewAccentColor('#3b82f6')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-blue-500/40 text-blue-300 hover:bg-trg-750">🔵 أزرق</button>
-            <button type="button" onclick="previewAccentColor('#a855f7')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-purple-500/40 text-purple-300 hover:bg-trg-750">🟣 بنفسجي</button>
-            <button type="button" onclick="previewAccentColor('#f43f5e')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-rose-500/40 text-rose-300 hover:bg-trg-750">🔴 وردي ناري</button>
-            <button type="button" onclick="previewAccentColor('#f97316')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-orange-500/40 text-orange-300 hover:bg-trg-750">🟠 برتقالي</button>
-            <button type="button" onclick="previewAccentColor('#eab308')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-yellow-500/40 text-yellow-300 hover:bg-trg-750">🟡 ذهبي</button>
-            <button type="button" onclick="previewAccentColor('#14b8a6')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-trg-950 border border-teal-500/40 text-teal-300 hover:bg-trg-750">🌊 فيروزي</button>
+        <div class="space-y-3 pt-4 border-t border-white/10">
+          <h3 class="text-sm font-black accent-text font-cairo">2. لون الواجهة الرئيسي</h3>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="setAccentPreset('#22c55e')" class="w-8 h-8 rounded-full bg-emerald-500 border-2 border-white/50" title="أخضر نيون"></button>
+            <button type="button" onclick="setAccentPreset('#38bdf8')" class="w-8 h-8 rounded-full bg-sky-400 border-2 border-white/30" title="أزرق سماوي"></button>
+            <button type="button" onclick="setAccentPreset('#a855f7')" class="w-8 h-8 rounded-full bg-purple-500 border-2 border-white/30" title="بنفسجي"></button>
+            <button type="button" onclick="setAccentPreset('#f97316')" class="w-8 h-8 rounded-full bg-orange-500 border-2 border-white/30" title="برتقالي"></button>
+            <button type="button" onclick="setAccentPreset('#f43f5e')" class="w-8 h-8 rounded-full bg-rose-500 border-2 border-white/30" title="وردي/أحمر"></button>
+            <button type="button" onclick="setAccentPreset('#eab308')" class="w-8 h-8 rounded-full bg-yellow-400 border-2 border-white/30" title="ذهبي"></button>
+            <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-300 mr-auto">
+              <span>لون مخصص:</span>
+              <input type="color" id="custAccentColor" value="#22c55e" class="w-10 h-9 rounded-lg bg-trg-850 border border-white/15 cursor-pointer" />
+            </label>
           </div>
         </div>
 
-        <!-- 3. إدارة الرتب -->
-        <div class="bg-trg-850/90 border trg-accent-border rounded-2xl p-4 space-y-3.5">
+        <div class="space-y-3 pt-4 border-t border-white/10">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs sm:text-sm font-extrabold text-white font-cairo">3. إدارة الرتب وألوانها</h3>
-            <span id="draftRolesCountLabel" class="text-[11px] font-mono font-bold trg-accent-text">7 رتب</span>
+            <h3 class="text-sm font-black accent-text font-cairo">3. الرتب</h3>
+            <button type="button" onclick="addRoleRow()" class="px-3 py-1.5 rounded-xl text-xs font-black accent-btn">+ إضافة رتبة</button>
           </div>
-
-          <!-- إضافة رتبة جديدة -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 bg-trg-950/85 border trg-accent-border rounded-xl p-3">
-            <div class="sm:col-span-5">
-              <label for="newRoleNameInput" class="block text-[11px] font-bold text-slate-400 mb-1">اسم الرتبة</label>
-              <input
-                type="text"
-                id="newRoleNameInput"
-                placeholder="مثال: TG| Head Admin"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-lg px-3 py-1.5 text-xs outline-none"
-              />
-            </div>
-
-            <div class="sm:col-span-3">
-              <label for="newRoleEmojiInput" class="block text-[11px] font-bold text-slate-400 mb-1">إيموجي (اختياري)</label>
-              <input
-                type="text"
-                id="newRoleEmojiInput"
-                placeholder="مثال: 👑"
-                class="w-full bg-trg-900 text-white border trg-accent-border focus:border-neon-400 rounded-lg px-3 py-1.5 text-xs outline-none"
-              />
-            </div>
-
-            <div class="sm:col-span-2">
-              <label for="newRoleColorInput" class="block text-[11px] font-bold text-slate-400 mb-1">اللون</label>
-              <input
-                type="color"
-                id="newRoleColorInput"
-                value="#4ade80"
-                class="w-full h-[30px] rounded-lg cursor-pointer bg-trg-900 border trg-accent-border p-0.5"
-              />
-            </div>
-
-            <div class="sm:col-span-2 flex items-end">
-              <button
-                type="button"
-                onclick="addDraftRole()"
-                class="trg-accent-btn w-full text-trg-950 font-black text-xs py-1.5 px-2.5 rounded-lg transition-all"
-              >
-                + إضافة رتبة
-              </button>
-            </div>
-          </div>
-
-          <div id="draftRolesContainer" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+          <div id="rolesEditorList" class="space-y-2.5"></div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-800">
-          <button
-            type="button"
-            onclick="resetCustomizeDraft()"
-            class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750 border trg-accent-border transition-all"
-          >
-            استعادة الهوية واللون والرتب الافتراضية
+        <div class="flex items-center justify-between gap-3 pt-4 border-t border-white/10">
+          <button type="button" onclick="resetProfileDefaults()" class="px-4 py-2 rounded-xl text-xs font-bold bg-trg-850 hover:bg-trg-750 text-slate-300 border border-white/10">
+            استعادة الهوية واللون والرتب
           </button>
-
-          <div class="flex items-center gap-2.5">
-            <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750 transition-all">
-              إلغاء
-            </button>
-            <button type="submit" class="trg-accent-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-black text-trg-950 transition-all">
-              حفظ التغييرات
-            </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeCustomizeModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 bg-trg-850 hover:bg-trg-750">إلغاء</button>
+            <button type="submit" class="px-6 py-2 rounded-xl text-xs sm:text-sm font-black accent-btn shadow-lg">حفظ التعديلات</button>
           </div>
         </div>
       </form>
@@ -718,132 +428,108 @@
 
   <!-- نافذة إضافة / تعديل مخالفة -->
   <div id="ruleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-trg-900 border trg-accent-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden card-enter">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-trg-850">
+    <div class="bg-trg-900 border border-white/20 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden card-enter">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-trg-850">
         <h2 id="ruleModalTitle" class="text-base sm:text-lg font-extrabold text-white font-cairo">إضافة مخالفة جديدة</h2>
-        <button type="button" onclick="closeRuleModal()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-trg-750 transition-colors">
-          ✕
-        </button>
+        <button type="button" onclick="closeRuleModal()" class="text-slate-400 hover:text-white px-2 py-1 rounded-lg hover:bg-trg-750">✕</button>
       </div>
 
       <form id="ruleForm" onsubmit="handleRuleSubmit(event)" class="p-6 space-y-4">
         <input type="hidden" id="formRuleId" />
-
         <div>
-          <label for="formTitle" class="block text-xs font-bold text-slate-300 mb-1.5">اسم التهمة / المخالفة <span class="trg-accent-text">*</span></label>
-          <input
-            type="text"
-            id="formTitle"
-            required
-            placeholder="مثال: تخريب"
-            class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-4 py-2.5 text-sm outline-none"
-          />
+          <label for="formTitle" class="block text-xs font-bold text-slate-300 mb-1.5">اسم التهمة / المخالفة <span class="accent-text">*</span></label>
+          <input type="text" id="formTitle" required placeholder="مثال: تخريب" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label for="formCategory" class="block text-xs font-bold text-slate-300 mb-1.5">القسم <span class="trg-accent-text">*</span></label>
-            <select id="formCategory" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+            <label for="formCategory" class="block text-xs font-bold text-slate-300 mb-1.5">القسم <span class="accent-text">*</span></label>
+            <select id="formCategory" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
               <option value="general">قوانين السيرفر (punishments-Rules)</option>
               <option value="fight">فايت ار بي (Fight Rp-Rules)</option>
             </select>
           </div>
-
           <div>
-            <label for="formPunishmentType" class="block text-xs font-bold text-slate-300 mb-1.5">نوع العقوبة <span class="trg-accent-text">*</span></label>
-            <select id="formPunishmentType" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none">
+            <label for="formPunishmentType" class="block text-xs font-bold text-slate-300 mb-1.5">نوع العقوبة <span class="accent-text">*</span></label>
+            <select id="formPunishmentType" onchange="syncFormTypeOptions()" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none">
               <option value="jail">سجن (دقائق)</option>
               <option value="fight_ban">باند فايت ار بي (دقائق)</option>
               <option value="escalate">تحويل لمسؤولي الباند</option>
             </select>
           </div>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div id="minutesFieldBox">
             <label for="formMinutes" class="block text-xs font-bold text-slate-300 mb-1.5">المدة بالدقائق</label>
-            <input
-              type="number"
-              id="formMinutes"
-              min="0"
-              step="1"
-              value="30"
-              class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-            />
+            <input type="number" id="formMinutes" min="0" step="1" value="30" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
-
           <div id="muteFieldBox">
             <label for="formMute" class="block text-xs font-bold text-slate-300 mb-1.5">الميوت (إن وجد)</label>
-            <input
-              type="text"
-              id="formMute"
-              placeholder="مثال: ميوت لمده اسبوع سواء شات او صوتي"
-              class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-3.5 py-2.5 text-sm outline-none"
-            />
+            <input type="text" id="formMute" placeholder="مثال: ميوت لمده اسبوع سواء شات او صوتي" class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-3.5 py-2.5 text-sm outline-none" />
           </div>
         </div>
-
         <div>
           <label for="formNote" class="block text-xs font-bold text-slate-300 mb-1.5">ملاحظة إضافية (اختياري)</label>
-          <input
-            type="text"
-            id="formNote"
-            placeholder="أي شروط أو ملاحظات خاصة بالمخالفة..."
-            class="w-full bg-trg-850 text-white border trg-accent-border focus:border-neon-400 rounded-xl px-4 py-2.5 text-sm outline-none"
-          />
+          <input type="text" id="formNote" placeholder="أي شروط أو ملاحظات خاصة بالمخالفة..." class="w-full bg-trg-850 text-white border border-white/15 rounded-xl px-4 py-2.5 text-sm outline-none" />
         </div>
-
-        <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
-          <button type="button" onclick="closeRuleModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750 transition-all">
-            إلغاء
-          </button>
-          <button type="submit" class="trg-accent-btn px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black text-trg-950 transition-all">
-            حفظ
-          </button>
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
+          <button type="button" onclick="closeRuleModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-300 bg-trg-850 hover:bg-trg-750">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-black accent-btn shadow-lg">حفظ</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تأكيد مخصصة -->
+  <!-- نافذة تأكيد -->
   <div id="confirmBox" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-    <div class="bg-trg-900 border trg-accent-border rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 card-enter">
-      <div class="flex items-center gap-3 trg-accent-text">
-        <div class="w-10 h-10 rounded-xl bg-trg-850 border trg-accent-border flex items-center justify-center font-extrabold shrink-0">
-          ⚠️
-        </div>
+    <div class="bg-trg-900 border border-white/20 rounded-2xl w-full max-w-md p-6 shadow-2xl space-y-4 card-enter">
+      <div class="flex items-center gap-3 accent-text">
+        <div class="w-10 h-10 rounded-xl accent-pill border flex items-center justify-center font-extrabold shrink-0">⚠️</div>
         <h2 id="confirmTitle" class="text-base sm:text-lg font-extrabold text-white font-cairo">تأكيد الإجراء</h2>
       </div>
       <p id="confirmDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
       <div class="flex items-center justify-end gap-3 pt-2">
-        <button type="button" onclick="closeConfirmBox()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white bg-trg-850 hover:bg-trg-750">
-          إلغاء
-        </button>
-        <button type="button" id="confirmBtn" class="trg-accent-btn px-5 py-2 rounded-xl text-xs sm:text-sm font-black text-trg-950">
-          تأكيد
-        </button>
+        <button type="button" onclick="closeConfirmBox()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 bg-trg-850 hover:bg-trg-750">إلغاء</button>
+        <button type="button" id="confirmBtn" class="px-5 py-2 rounded-xl text-xs sm:text-sm font-black accent-btn shadow-lg">تأكيد</button>
       </div>
     </div>
   </div>
 
-  <!-- منطقة إشعارات Toast -->
+  <!-- منطقة Toast -->
   <div id="toastArea" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // القائمة الافتراضية الكاملة (44 مخالفة: 36 punishments-Rules + 8 Fight Rp-Rules)
+    const DEFAULT_AVATAR = 'https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024';
+
+    const INITIAL_PROFILE = {
+      displayName: 'TG| ThMrH [250]',
+      brandName: 'Triggers',
+      tag: 'TRG',
+      code: '9u9y',
+      roleBadge: '⚡ Triggers Management',
+      portalTitle: '— بوابة المحاسبات الإدارية',
+      avatar: DEFAULT_AVATAR,
+      accentHex: '#22c55e',
+      roles: [
+        { name: 'TG| Senior Mod', color: '#3b82f6', icon: '' },
+        { name: 'TG| Management', color: '#38bdf8', icon: '🌿' },
+        { name: 'TG| Events Team', color: '#fbbf24', icon: '🎉' },
+        { name: 'TG| Support Team', color: '#f97316', icon: '' },
+        { name: 'TG| Special id', color: '#22d3ee', icon: '' },
+        { name: 'TG| Boosters', color: '#d946ef', icon: '💎' },
+        { name: 'Triggers', color: '#2dd4bf', icon: '' },
+      ],
+    };
+
     const INITIAL_RULES = [
-      // --- 15 دقيقة ---
       { id: 27, title: "لعب واقف ( بالرانك )", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
       { id: 28, title: "لعب منطقه زرقاء في الرنقن ( بالرانك )", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
       { id: 33, title: "لبس عصابه [ وهو مو بنفس العصابه او مو بعصابه ]", category: "general", punishmentType: "jail", minutes: 15, mute: "", note: "" },
       { id: 29, title: "سبام بالشات", category: "general", punishmentType: "jail", minutes: 15, mute: "ميوت لمده 24 ساعه للشات فقط", note: "" },
 
-      // --- 20 دقيقة ---
       { id: 34, title: "التيم بدون سكواد [ في الريد زون ]", category: "general", punishmentType: "jail", minutes: 20, mute: "", note: "" },
       { id: 31, title: "اسلوب سيء بالشات", category: "general", punishmentType: "jail", minutes: 20, mute: "ميوت لمده 24 ساعه في شات كذالك صوتي", note: "" },
       { id: 8, title: "ازعاج", category: "general", punishmentType: "jail", minutes: 20, mute: "ميوت لمده ثلاث ايام سواء كان الازعاج شات او صوتي", note: "" },
 
-      // --- 30 دقيقة ---
       { id: 4, title: "اسم غير لائق", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
       { id: 9, title: "عدم الإحترام او اسلوب سيء", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
       { id: 12, title: "تبقيس ( بالرانك )", category: "general", punishmentType: "jail", minutes: 30, mute: "", note: "" },
@@ -863,7 +549,6 @@
       { id: 40, title: "تبقيس", category: "fight", punishmentType: "fight_ban", minutes: 30, mute: "", note: "باند فايت اربي" },
       { id: 43, title: "الصدم العشوائي", category: "fight", punishmentType: "fight_ban", minutes: 30, mute: "", note: "باند فايت اربي" },
 
-      // --- 60 دقيقة ---
       { id: 25, title: "لبس بيد بنت وهو رجال", category: "general", punishmentType: "jail", minutes: 60, mute: "", note: "" },
       { id: 26, title: "الاستهبال بل دعم الفني", category: "general", punishmentType: "jail", minutes: 60, mute: "", note: "" },
       { id: 10, title: "تشغيل اغاني", category: "general", punishmentType: "jail", minutes: 60, mute: "ميوت لمده اسبوع صوتي", note: "60 دقيقه كذلك ميوت" },
@@ -877,7 +562,6 @@
       { id: 39, title: "قتل قبل المدة المحددة", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
       { id: 42, title: "التدخل في فايت", category: "fight", punishmentType: "fight_ban", minutes: 60, mute: "", note: "باند فايت اربي" },
 
-      // --- 120 دقيقة ---
       { id: 7, title: "التنمر", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام سواء كان التنمر شات او صوتي", note: "" },
       { id: 17, title: "تحرش", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام شات كذالك صوتي", note: "" },
       { id: 21, title: "عدم احترام اداري", category: "general", punishmentType: "jail", minutes: 120, mute: "ميوت لمده ثلاث ايام شات كذالك صوتي", note: "" },
@@ -885,424 +569,673 @@
       { id: 36, title: "قتل بدون تهديد", category: "fight", punishmentType: "fight_ban", minutes: 120, mute: "", note: "باند فايت اربي" },
       { id: 41, title: "قتل شخص رافع يده", category: "fight", punishmentType: "fight_ban", minutes: 120, mute: "", note: "باند فايت اربي" },
 
-      // --- تحويل لمسؤولي الباند ---
       { id: 23, title: "سب دوله", category: "general", punishmentType: "escalate", minutes: 0, mute: "", note: "يتحول إلى مسؤولين ألباند" },
     ];
 
-    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v3';
-    const CUSTOMIZE_STORAGE_KEY = 'trg_thmrh_customize_v3';
-    const COPY_FORMAT_STORAGE_KEY = 'trg_thmrh_copy_format_v2';
-    const CUSTOM_TEMPLATE_STORAGE_KEY = 'trg_thmrh_custom_copy_tpl_v1';
-    const DEFAULT_CUSTOM_TEMPLATE = '{التهمة} | {المدة} {الميوت}';
-    const DEFAULT_AVATAR_URL = 'https://cdn.discordapp.com/icons/829437101119373342/a_159286d50967b261f5a104bb406de027.webp?animated=true&size=1024';
+    const RULES_STORAGE_KEY = 'trg_thmrh_punishments_rules_v2';
+    const PROFILE_STORAGE_KEY = 'trg_thmrh_profile_v2';
 
-    const DEFAULT_CUSTOMIZE = {
-      displayName: 'TG| ThMrH [250]',
-      handle: '9u9y',
-      badgeText: 'Triggers Management',
-      subtitleText: 'بوابة المحاسبات الإدارية',
-      avatarUrl: DEFAULT_AVATAR_URL,
-      accentColor: '#22c55e',
-      roles: [
-        { id: 'r-senior-mod', name: 'TG| Senior Mod', emoji: '', color: '#3b82f6' },
-        { id: 'r-management', name: 'TG| Management', emoji: '🌿', color: '#38bdf8' },
-        { id: 'r-events', name: 'TG| Events Team', emoji: '🎉', color: '#fbbf24' },
-        { id: 'r-support', name: 'TG| Support Team', emoji: '', color: '#f97316' },
-        { id: 'r-special-id', name: 'TG| Special id', emoji: '', color: '#22d3ee' },
-        { id: 'r-boosters', name: 'TG| Boosters', emoji: '💎', color: '#d946ef' },
-        { id: 'r-triggers', name: 'Triggers', emoji: '', color: '#2dd4bf' },
-      ],
-    };
-
+    let profileData = cloneData(INITIAL_PROFILE);
     let rulesData = cloneData(INITIAL_RULES);
-    let customizeData = cloneData(DEFAULT_CUSTOMIZE);
-    let draftRoles = cloneData(DEFAULT_CUSTOMIZE.roles);
     let activeTab = 'all';
-    let copyFormat = 'quick_pipe';
-    let customCopyTemplate = DEFAULT_CUSTOM_TEMPLATE;
-
-    function bootPortal() {
-      loadCopyFormatFromStorage();
-      updateCopyFormatButtonsUI();
-      loadCustomizeFromStorage();
-      applyCustomizeToDom();
-      loadRulesFromStorage();
-      updateAllCounters();
-      applyFilters();
-    }
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', bootPortal);
-    } else {
-      bootPortal();
-    }
 
     function cloneData(obj) {
       return JSON.parse(JSON.stringify(obj));
     }
 
-    // إدارة صيغة النسخ والقالب المخصص وحفظهما في localStorage
-    function loadCopyFormatFromStorage() {
+    function safeGetStorage(key) {
       try {
-        const savedFormat = localStorage.getItem(COPY_FORMAT_STORAGE_KEY);
-        if (savedFormat && ['quick_pipe', 'admin_cmd', 'discord_block', 'custom'].includes(savedFormat)) {
-          copyFormat = savedFormat;
-        }
-        const savedTpl = localStorage.getItem(CUSTOM_TEMPLATE_STORAGE_KEY);
-        if (savedTpl && savedTpl.trim() !== '') {
-          customCopyTemplate = savedTpl;
-        }
-      } catch (e) {
-        copyFormat = 'quick_pipe';
-        customCopyTemplate = DEFAULT_CUSTOM_TEMPLATE;
-      }
-      const tplInput = document.getElementById('customTemplateInput');
-      if (tplInput) {
-        tplInput.value = customCopyTemplate;
+        return localStorage.getItem(key);
+      } catch (_) {
+        return null;
       }
     }
 
-    function setCopyFormat(format) {
-      if (!['quick_pipe', 'admin_cmd', 'discord_block', 'custom'].includes(format)) return;
-      copyFormat = format;
+    function safeSetStorage(key, val) {
       try {
-        localStorage.setItem(COPY_FORMAT_STORAGE_KEY, copyFormat);
-      } catch (e) {
-        // تجاهل خطأ التخزين
-      }
-      updateCopyFormatButtonsUI();
-      const sampleRule = rulesData.find(r => r.id === 1) || rulesData[0];
-      if (sampleRule) {
-        showToast(`وضع النسخ: ${formatChargeAndDuration(sampleRule).replace(/\n/g, ' | ')}`, 'info');
-      }
-    }
-
-    function updateCustomCopyTemplate(val) {
-      customCopyTemplate = val.trim() === '' ? DEFAULT_CUSTOM_TEMPLATE : val;
-      try {
-        localStorage.setItem(CUSTOM_TEMPLATE_STORAGE_KEY, customCopyTemplate);
-      } catch (e) {
-        // تجاهل خطأ التخزين
-      }
-      updateCopyFormatPreview();
-    }
-
-    function insertTemplateToken(token) {
-      const input = document.getElementById('customTemplateInput');
-      if (!input) return;
-      const start = input.selectionStart ?? input.value.length;
-      const end = input.selectionEnd ?? input.value.length;
-      const before = input.value.slice(0, start);
-      const after = input.value.slice(end);
-      const spacerBefore = before && !before.endsWith(' ') ? ' ' : '';
-      const spacerAfter = after && !after.startsWith(' ') ? ' ' : '';
-      input.value = `${before}${spacerBefore}${token}${spacerAfter}${after}`;
-      input.focus();
-      updateCustomCopyTemplate(input.value);
-    }
-
-    function resetCustomCopyTemplate() {
-      customCopyTemplate = DEFAULT_CUSTOM_TEMPLATE;
-      const input = document.getElementById('customTemplateInput');
-      if (input) input.value = customCopyTemplate;
-      try {
-        localStorage.setItem(CUSTOM_TEMPLATE_STORAGE_KEY, customCopyTemplate);
-      } catch (e) {
-        // تجاهل خطأ التخزين
-      }
-      updateCopyFormatPreview();
-      showToast('تمت استعادة قالب النسخ الافتراضي', 'info');
-    }
-
-    function updateCopyFormatButtonsUI() {
-      document.querySelectorAll('.copy-fmt-btn').forEach(btn => {
-        const isSelected = btn.dataset.format === copyFormat;
-        btn.className = isSelected
-          ? 'copy-fmt-btn trg-accent-btn px-3 py-1.5 rounded-xl text-xs font-black text-trg-950 transition-all'
-          : 'copy-fmt-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-trg-850 text-slate-300 hover:text-neon-300 border trg-accent-border transition-all';
-      });
-
-      const customBox = document.getElementById('customCopyTemplateBox');
-      if (customBox) {
-        if (copyFormat === 'custom') {
-          customBox.classList.remove('hidden');
-        } else {
-          customBox.classList.add('hidden');
-        }
-      }
-
-      updateCopyFormatPreview();
-    }
-
-    function updateCopyFormatPreview() {
-      const previewEl = document.getElementById('copyFormatPreview');
-      if (!previewEl) return;
-      const sampleRule = {
-        title: 'السب - الإهانة',
-        category: 'general',
-        punishmentType: 'jail',
-        minutes: 60,
-        mute: 'ميوت لمده اسبوع سواء كان السب شات او صوتي',
-        note: ''
-      };
-      previewEl.textContent = formatChargeAndDuration(sampleRule).replace(/\n/g, ' ↵ ');
-    }
-
-    function isValidHex(hex) {
-      return typeof hex === 'string' && /^#[0-9a-fA-F]{6}$/.test(hex.trim());
+        localStorage.setItem(key, val);
+      } catch (_) {}
     }
 
     function hexToRgb(hex) {
-      const clean = isValidHex(hex) ? hex.trim().slice(1) : '22c55e';
-      const num = parseInt(clean, 16);
+      const clean = (hex || '#22c55e').replace('#', '');
+      if (clean.length !== 6) return { r: 34, g: 197, b: 94 };
       return {
-        r: (num >> 16) & 255,
-        g: (num >> 8) & 255,
-        b: num & 255,
+        r: parseInt(clean.slice(0, 2), 16) || 34,
+        g: parseInt(clean.slice(2, 4), 16) || 197,
+        b: parseInt(clean.slice(4, 6), 16) || 94,
       };
     }
 
-    function lightenHex(hex, amount = 0.35) {
+    function applyAccentColor(hex) {
       const { r, g, b } = hexToRgb(hex);
-      const nr = Math.min(255, Math.round(r + (255 - r) * amount));
-      const ng = Math.min(255, Math.round(g + (255 - g) * amount));
-      const nb = Math.min(255, Math.round(b + (255 - b) * amount));
-      return `#${[nr, ng, nb].map(v => v.toString(16).padStart(2, '0')).join('')}`;
+      const root = document.documentElement.style;
+      root.setProperty('--accent-500', hex);
+      root.setProperty('--accent-400', `rgb(${Math.min(255, r + 32)}, ${Math.min(255, g + 32)}, ${Math.min(255, b + 32)})`);
+      root.setProperty('--accent-300', `rgb(${Math.min(255, r + 85)}, ${Math.min(255, g + 85)}, ${Math.min(255, b + 85)})`);
+      root.setProperty('--accent-soft', `rgba(${r}, ${g}, ${b}, 0.16)`);
+      root.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.42)`);
+      root.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.35)`);
     }
 
-    function applyAccentVariables(hex) {
-      const safeHex = isValidHex(hex) ? hex.trim() : DEFAULT_CUSTOMIZE.accentColor;
-      const softHex = lightenHex(safeHex, 0.32);
-      const ultraSoftHex = lightenHex(safeHex, 0.62);
-      const { r, g, b } = hexToRgb(safeHex);
-      const rootStyle = document.documentElement.style;
-      rootStyle.setProperty('--accent-500', safeHex);
-      rootStyle.setProperty('--accent-400', softHex);
-      rootStyle.setProperty('--accent-300', ultraSoftHex);
-      rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.38)`);
-      rootStyle.setProperty('--accent-bg', `rgba(${r}, ${g}, ${b}, 0.15)`);
-      rootStyle.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.42)`);
+    function renderProfile() {
+      applyAccentColor(profileData.accentHex || '#22c55e');
+
+      document.title = `${profileData.portalTitle || 'بوابة المحاسبات الإدارية'} — ${profileData.brandName || 'Triggers'} / ${profileData.tag || 'TRG'} | ${profileData.displayName || ''}`;
+
+      const avatarSrc = profileData.avatar || DEFAULT_AVATAR;
+      document.getElementById('headerAvatar').src = avatarSrc;
+      document.getElementById('heroAvatar').src = avatarSrc;
+      document.getElementById('headerAvatar').onerror = function () { this.src = DEFAULT_AVATAR; };
+      document.getElementById('heroAvatar').onerror = function () { this.src = DEFAULT_AVATAR; };
+
+      document.getElementById('headerBrand').textContent = profileData.brandName || 'Triggers';
+      document.getElementById('headerTag').textContent = profileData.tag || 'TRG';
+      document.getElementById('headerUser').textContent = profileData.displayName || '';
+      document.getElementById('headerCode').textContent = profileData.code || '';
+
+      document.getElementById('heroBadgeTag').textContent = profileData.tag || 'TRG';
+      document.getElementById('heroRoleBadge').innerHTML = `<span>${escapeHtml(profileData.roleBadge || '')}</span>`;
+      document.getElementById('heroCodeBadge').textContent = profileData.code || '';
+      document.getElementById('heroDisplayName').textContent = profileData.displayName || '';
+      document.getElementById('heroPortalTitle').textContent = profileData.portalTitle || '';
+      document.getElementById('footerBrand').textContent = `${profileData.brandName || 'Triggers'} / ${profileData.tag || 'TRG'} • ${profileData.displayName || ''}`;
+
+      const rolesBox = document.getElementById('rolesContainer');
+      const roles = Array.isArray(profileData.roles) ? profileData.roles : [];
+      rolesBox.innerHTML = roles.map(role => {
+        const c = role.color || '#22c55e';
+        const iconHtml = role.icon ? `<span class="mr-0.5">${escapeHtml(role.icon)}</span>` : '';
+        return `
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-trg-950/90 border border-white/15 text-slate-100">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(c)};box-shadow:0 0 8px ${escapeHtml(c)}"></span>
+            <span>${escapeHtml(role.name)}</span>
+            ${iconHtml}
+          </span>
+        `;
+      }).join('');
     }
 
-    function loadCustomizeFromStorage() {
-      try {
-        const raw = localStorage.getItem(CUSTOMIZE_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          const parsedRoles = Array.isArray(parsed.roles)
-            ? parsed.roles
-                .filter(r => r && String(r.name || '').trim() !== '')
-                .map((r, idx) => ({
-                  id: r.id || `role-${Date.now()}-${idx}`,
-                  name: String(r.name).trim(),
-                  emoji: String(r.emoji || '').trim(),
-                  color: isValidHex(r.color) ? r.color : '#4ade80',
-                }))
-            : [];
-
-          customizeData = {
-            displayName: (parsed.displayName || DEFAULT_CUSTOMIZE.displayName).trim() || DEFAULT_CUSTOMIZE.displayName,
-            handle: (parsed.handle ?? DEFAULT_CUSTOMIZE.handle).trim(),
-            badgeText: (parsed.badgeText || DEFAULT_CUSTOMIZE.badgeText).trim() || DEFAULT_CUSTOMIZE.badgeText,
-            subtitleText: (parsed.subtitleText || DEFAULT_CUSTOMIZE.subtitleText).trim() || DEFAULT_CUSTOMIZE.subtitleText,
-            avatarUrl: (parsed.avatarUrl || DEFAULT_AVATAR_URL).trim() || DEFAULT_AVATAR_URL,
-            accentColor: isValidHex(parsed.accentColor) ? parsed.accentColor : DEFAULT_CUSTOMIZE.accentColor,
-            roles: parsedRoles.length > 0 ? parsedRoles : cloneData(DEFAULT_CUSTOMIZE.roles),
+    function loadAllData() {
+      const rawProfile = safeGetStorage(PROFILE_STORAGE_KEY);
+      if (rawProfile) {
+        try {
+          const parsedProfile = JSON.parse(rawProfile);
+          profileData = {
+            ...cloneData(INITIAL_PROFILE),
+            ...parsedProfile,
+            roles: Array.isArray(parsedProfile.roles) && parsedProfile.roles.length > 0
+              ? parsedProfile.roles
+              : cloneData(INITIAL_PROFILE.roles),
           };
-        } else {
-          customizeData = cloneData(DEFAULT_CUSTOMIZE);
-          persistCustomize();
+        } catch (_) {
+          profileData = cloneData(INITIAL_PROFILE);
         }
-      } catch (err) {
-        customizeData = cloneData(DEFAULT_CUSTOMIZE);
+      } else {
+        profileData = cloneData(INITIAL_PROFILE);
+        safeSetStorage(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
+      }
+
+      const rawRules = safeGetStorage(RULES_STORAGE_KEY);
+      if (rawRules) {
+        try {
+          const parsedRules = JSON.parse(rawRules);
+          rulesData = Array.isArray(parsedRules) && parsedRules.length > 0
+            ? parsedRules
+            : cloneData(INITIAL_RULES);
+        } catch (_) {
+          rulesData = cloneData(INITIAL_RULES);
+        }
+      } else {
+        rulesData = cloneData(INITIAL_RULES);
+        safeSetStorage(RULES_STORAGE_KEY, JSON.stringify(rulesData));
       }
     }
 
-    function persistCustomize() {
+    function persistRules() {
+      safeSetStorage(RULES_STORAGE_KEY, JSON.stringify(rulesData));
+      updateAllCounters();
+    }
+
+    function persistProfile() {
+      safeSetStorage(PROFILE_STORAGE_KEY, JSON.stringify(profileData));
+      renderProfile();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAllData();
+      renderProfile();
+      updateAllCounters();
+      applyFilters();
+    });
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function getSeverityScore(rule) {
+      if (rule.punishmentType === 'escalate') return 999999;
+      const mins = Number(rule.minutes) || 0;
+      const hasMute = rule.mute && rule.mute.trim() !== '' ? 1 : 0;
+      let muteWeight = 0;
+      if (hasMute) {
+        if (rule.mute.includes('24 ساعه') || rule.mute.includes('24 ساعة')) muteWeight = 1;
+        else if (rule.mute.includes('ثلاث ايام') || rule.mute.includes('3 أيام')) muteWeight = 2;
+        else if (rule.mute.includes('اسبوع') || rule.mute.includes('أسبوع')) muteWeight = 3;
+        else muteWeight = 1;
+      }
+      const noteWeight = rule.note && rule.note.trim() !== '' ? 0.25 : 0;
+      const fightWeight = rule.category === 'fight' ? 0.5 : 0;
+      return mins * 100 + muteWeight * 10 + fightWeight + noteWeight;
+    }
+
+    function sortRulesAscending(list) {
+      return [...list].sort((a, b) => {
+        const diff = getSeverityScore(a) - getSeverityScore(b);
+        if (diff !== 0) return diff;
+        return a.title.localeCompare(b.title, 'ar');
+      });
+    }
+
+    function isJailOnlyRule(rule) {
+      return rule.category === 'general' && rule.punishmentType === 'jail' && (!rule.mute || rule.mute.trim() === '');
+    }
+
+    function updateAllCounters() {
+      const total = rulesData.length;
+      const generalCount = rulesData.filter(r => r.category === 'general').length;
+      const muteCount = rulesData.filter(r => r.mute && r.mute.trim() !== '').length;
+      const jailOnlyCount = rulesData.filter(isJailOnlyRule).length;
+      const fightCount = rulesData.filter(r => r.category === 'fight').length;
+
+      document.getElementById('liveTotal').textContent = total;
+      document.getElementById('liveGeneral').textContent = generalCount;
+      document.getElementById('liveMute').textContent = muteCount;
+      document.getElementById('liveFight').textContent = fightCount;
+
+      document.getElementById('tabCountAll').textContent = total;
+      document.getElementById('tabCountGeneral').textContent = generalCount;
+      document.getElementById('tabCountMute').textContent = muteCount;
+      document.getElementById('tabCountJailOnly').textContent = jailOnlyCount;
+      document.getElementById('tabCountFight').textContent = fightCount;
+    }
+
+    function selectTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'tab-btn px-3.5 py-2 rounded-xl text-xs font-black transition-all accent-btn'
+          : 'tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-trg-850 text-slate-300 hover:text-white border border-white/10';
+      });
+      applyFilters();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      input.focus();
+      applyFilters();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('durationFilter').value = 'all';
+      selectTab('all');
+    }
+
+    function getPunishmentDetails(rule) {
+      if (rule.punishmentType === 'escalate') {
+        return {
+          mainBadge: '🚨 تحويل لمسؤولي الباند',
+          durationText: 'تحويل لمسؤولي الباند',
+          durationNumber: 'تحويل لمسؤولي الباند',
+          mainBadgeClass: 'bg-rose-500/15 text-rose-300 border-rose-500/35',
+        };
+      }
+      const mins = Number(rule.minutes) || 0;
+      const numVal = mins > 0 ? String(mins) : (rule.mute || '0');
+      if (rule.punishmentType === 'fight_ban' || rule.category === 'fight') {
+        return {
+          mainBadge: `⚔️ باند فايت ار بي ${mins} دقيقة`,
+          durationText: `${mins} دقيقة`,
+          durationNumber: numVal,
+          mainBadgeClass: 'bg-orange-500/15 text-orange-300 border-orange-500/35',
+        };
+      }
+      return {
+        mainBadge: `🔒 سجن ${mins} دقيقة`,
+        durationText: `${mins} دقيقة`,
+        durationNumber: numVal,
+        mainBadgeClass: 'bg-trg-800 text-slate-100 border-slate-700',
+      };
+    }
+
+    function copyTextToClipboard(text, label) {
+      if (text === undefined || text === null || String(text) === '') return;
+      const str = String(text);
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(str).then(() => {
+          showToast(`تم نسخ ${label}`, 'success');
+        }).catch(() => fallbackCopy(str, label));
+      } else {
+        fallbackCopy(str, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
       try {
-        localStorage.setItem(CUSTOMIZE_STORAGE_KEY, JSON.stringify(customizeData));
-      } catch (err) {
-        showToast('تعذر حفظ الهوية واللون والرتب في المتصفح', 'error');
+        document.execCommand('copy');
+        showToast(`تم نسخ ${label}`, 'success');
+      } catch (_) {
+        showToast('تعذر النسخ تلقائياً', 'error');
       }
+      ta.remove();
     }
 
-    function applyCustomizeToDom() {
-      applyAccentVariables(customizeData.accentColor);
-
-      const subtitle = customizeData.subtitleText || DEFAULT_CUSTOMIZE.subtitleText;
-      document.title = `${subtitle} — Triggers / TRG | ${customizeData.displayName}`;
-
-      const headerNameEl = document.getElementById('headerName');
-      const headerHandleEl = document.getElementById('headerHandle');
-      const headerBadgeEl = document.getElementById('headerBadge');
-      const heroBadgeEl = document.getElementById('heroBadge');
-      const heroHandleEl = document.getElementById('heroHandle');
-      const heroNameEl = document.getElementById('heroName');
-      const heroSubtitleEl = document.getElementById('heroSubtitle');
-      const footerBrandEl = document.getElementById('footerBrand');
-
-      if (headerNameEl) headerNameEl.textContent = customizeData.displayName;
-      if (headerHandleEl) headerHandleEl.textContent = customizeData.handle || 'TRG';
-      if (headerBadgeEl) headerBadgeEl.textContent = customizeData.badgeText;
-      if (heroBadgeEl) heroBadgeEl.textContent = customizeData.badgeText;
-      if (heroHandleEl) heroHandleEl.textContent = customizeData.handle || 'TRG';
-      if (heroNameEl) heroNameEl.textContent = customizeData.displayName;
-      if (heroSubtitleEl) heroSubtitleEl.textContent = `— ${subtitle}`;
-      if (footerBrandEl) footerBrandEl.textContent = `Triggers / TRG • ${customizeData.displayName}`;
-
-      const headerAvatar = document.getElementById('headerAvatarImg');
-      if (headerAvatar && customizeData.avatarUrl) {
-        headerAvatar.src = customizeData.avatarUrl;
-        headerAvatar.alt = customizeData.displayName;
-      }
-
-      const heroAvatar = document.getElementById('heroAvatarImg');
-      if (heroAvatar && customizeData.avatarUrl) {
-        heroAvatar.src = customizeData.avatarUrl;
-        heroAvatar.alt = customizeData.displayName;
-      }
-
-      const activeRoles = Array.isArray(customizeData.roles) && customizeData.roles.length > 0
-        ? customizeData.roles
-        : DEFAULT_CUSTOMIZE.roles;
-
-      const rolesEl = document.getElementById('rolesList');
-      if (rolesEl) {
-        const itemsHtml = activeRoles.map(role => {
-          const { r, g, b } = hexToRgb(role.color);
-          const emojiHtml = role.emoji ? `<span class="shrink-0">${escapeHtml(role.emoji)}</span>` : '';
-          return `
-            <span
-              style="border-color: rgba(${r}, ${g}, ${b}, 0.5); background-color: rgba(5, 8, 6, 0.92);"
-              class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-slate-100"
-            >
-              <span
-                style="background-color: ${escapeHtml(role.color)}; box-shadow: 0 0 8px rgba(${r}, ${g}, ${b}, 0.8);"
-                class="w-2.5 h-2.5 rounded-full shrink-0"
-              ></span>
-              <span>${escapeHtml(role.name)}</span>
-              ${emojiHtml}
-            </span>
-          `;
-        }).join('');
-
-        rolesEl.innerHTML = `${itemsHtml}<span class="px-2 py-1 rounded-full bg-trg-950/90 border border-slate-700 text-slate-300 font-mono">+4</span>`;
-      }
+    function copyRuleNumber(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+      const details = getPunishmentDetails(rule);
+      copyTextToClipboard(details.durationNumber, details.durationNumber);
     }
 
-    function previewAccentColor(hex) {
-      const safeHex = isValidHex(hex) ? hex.trim() : DEFAULT_CUSTOMIZE.accentColor;
-      document.getElementById('custAccentColor').value = safeHex;
-      document.getElementById('custAccentHex').textContent = safeHex.toLowerCase();
-      applyAccentVariables(safeHex);
+    function copyRuleCharge(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+      copyTextToClipboard(rule.title, `التهمة: ${rule.title}`);
     }
 
+    function copyRuleDuration(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+      const details = getPunishmentDetails(rule);
+      const val = rule.mute ? `${details.durationText} • ${rule.mute}` : details.durationText;
+      copyTextToClipboard(val, `المدة: ${val}`);
+    }
+
+    function copyRuleFull(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+      const details = getPunishmentDetails(rule);
+      const parts = [rule.title, details.durationText];
+      if (rule.mute) parts.push(rule.mute);
+      copyTextToClipboard(parts.join(' | '), 'التهمة والمدة');
+    }
+
+    function applyFilters() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const durFilter = document.getElementById('durationFilter').value;
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      clearBtn.classList.toggle('hidden', !query);
+
+      const filtered = rulesData.filter(rule => {
+        if (activeTab === 'general' && rule.category !== 'general') return false;
+        if (activeTab === 'mute' && (!rule.mute || rule.mute.trim() === '')) return false;
+        if (activeTab === 'jail_only' && !isJailOnlyRule(rule)) return false;
+        if (activeTab === 'fight' && rule.category !== 'fight') return false;
+
+        if (durFilter !== 'all') {
+          if (['15', '20', '30', '60', '120'].includes(durFilter)) {
+            if (rule.punishmentType === 'escalate' || String(rule.minutes) !== durFilter) return false;
+          } else if (durFilter === 'mute_24h') {
+            if (!rule.mute || (!rule.mute.includes('24 ساعه') && !rule.mute.includes('24 ساعة'))) return false;
+          } else if (durFilter === 'mute_3d') {
+            if (!rule.mute || (!rule.mute.includes('ثلاث ايام') && !rule.mute.includes('3 أيام'))) return false;
+          } else if (durFilter === 'mute_7d') {
+            if (!rule.mute || (!rule.mute.includes('اسبوع') && !rule.mute.includes('أسبوع'))) return false;
+          } else if (durFilter === 'escalate') {
+            if (rule.punishmentType !== 'escalate') return false;
+          }
+        }
+
+        if (query) {
+          const details = getPunishmentDetails(rule);
+          const haystack = `${rule.title} ${details.durationText} ${details.durationNumber} ${rule.mute} ${rule.note}`.toLowerCase();
+          if (!haystack.includes(query)) return false;
+        }
+        return true;
+      });
+
+      const finalItems = activeTab === 'all' ? sortRulesAscending(filtered) : filtered;
+      renderCards(finalItems);
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById('rulesGrid');
+      const emptyBox = document.getElementById('emptyBox');
+      document.getElementById('shownCount').textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        return;
+      }
+
+      emptyBox.classList.add('hidden');
+
+      grid.innerHTML = items.map(rule => {
+        const details = getPunishmentDetails(rule);
+        const isFight = rule.category === 'fight';
+
+        const categoryBadge = isFight
+          ? `<span class="text-[11px] font-extrabold px-2.5 py-1 rounded-lg accent-pill border">Fight Rp-Rules</span>`
+          : `<span class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-trg-800 text-slate-300 border border-white/10">punishments-Rules</span>`;
+
+        const muteHtml = rule.mute && rule.mute.trim() !== ''
+          ? `<span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/35">
+               <span>🔇</span>
+               <span>${escapeHtml(rule.mute)}</span>
+             </span>`
+          : '';
+
+        const noteHtml = rule.note && rule.note.trim() !== ''
+          ? `<div class="mt-3 bg-trg-950/90 border border-white/10 rounded-xl p-3 text-xs text-slate-300 leading-relaxed flex items-start gap-2">
+               <span class="accent-text font-extrabold shrink-0">ملاحظة:</span>
+               <span>${escapeHtml(rule.note)}</span>
+             </div>`
+          : '';
+
+        return `
+          <article class="bg-trg-900/95 hover:bg-trg-850 border border-white/10 hover:border-white/25 rounded-2xl p-5 flex flex-col justify-between gap-4 transition-all shadow-lg card-enter">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                ${categoryBadge}
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="openEditModal(${rule.id})" title="تعديل" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-white hover:bg-trg-750">✏️</button>
+                  <button type="button" onclick="promptDeleteRule(${rule.id})" title="حذف" class="px-2 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-400 hover:bg-trg-750">🗑️</button>
+                </div>
+              </div>
+
+              <h2 class="text-base sm:text-lg font-extrabold text-white font-cairo leading-snug mb-3">
+                ${escapeHtml(rule.title)}
+              </h2>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold border ${details.mainBadgeClass}">
+                  ${escapeHtml(details.mainBadge)}
+                </span>
+                ${muteHtml}
+              </div>
+
+              ${noteHtml}
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 pt-3 border-t border-white/10 text-xs font-bold">
+              <button type="button" onclick="copyRuleNumber(${rule.id})" class="py-1.5 px-2 rounded-xl bg-trg-850 hover:bg-trg-750 accent-text font-mono font-extrabold border border-white/10 transition-colors">
+                ${escapeHtml(details.durationNumber)}
+              </button>
+              <button type="button" onclick="copyRuleCharge(${rule.id})" class="py-1.5 px-2 rounded-xl bg-trg-850 hover:bg-trg-750 text-slate-200 border border-white/10 transition-colors">
+                نسخ التهمة
+              </button>
+              <button type="button" onclick="copyRuleDuration(${rule.id})" class="py-1.5 px-2 rounded-xl bg-trg-850 hover:bg-trg-750 text-slate-200 border border-white/10 transition-colors">
+                نسخ المدة
+              </button>
+              <button type="button" onclick="copyRuleFull(${rule.id})" class="py-1.5 px-2 rounded-xl accent-btn font-black transition-colors">
+                نسخ الكل
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* --- نافذة تعديل الهوية واللون والرتب --- */
     function openCustomizeModal() {
-      document.getElementById('custDisplayName').value = customizeData.displayName;
-      document.getElementById('custHandle').value = customizeData.handle;
-      document.getElementById('custBadgeText').value = customizeData.badgeText;
-      document.getElementById('custSubtitleText').value = customizeData.subtitleText || DEFAULT_CUSTOMIZE.subtitleText;
-      document.getElementById('custAvatarUrl').value = customizeData.avatarUrl;
-      document.getElementById('newRoleNameInput').value = '';
-      document.getElementById('newRoleEmojiInput').value = '';
-      document.getElementById('newRoleColorInput').value = customizeData.accentColor || '#4ade80';
+      document.getElementById('custName').value = profileData.displayName || '';
+      document.getElementById('custBrand').value = profileData.brandName || '';
+      document.getElementById('custTag').value = profileData.tag || '';
+      document.getElementById('custCode').value = profileData.code || '';
+      document.getElementById('custRoleBadge').value = profileData.roleBadge || '';
+      document.getElementById('custPortalTitle').value = profileData.portalTitle || '';
+      document.getElementById('custAvatar').value = profileData.avatar || DEFAULT_AVATAR;
+      document.getElementById('custAccentColor').value = profileData.accentHex || '#22c55e';
 
-      previewAccentColor(customizeData.accentColor);
-      draftRoles = cloneData(customizeData.roles && customizeData.roles.length ? customizeData.roles : DEFAULT_CUSTOMIZE.roles);
-      renderDraftRoles();
+      renderRolesEditorList(profileData.roles || []);
 
       const modal = document.getElementById('customizeModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      document.getElementById('custDisplayName').focus();
     }
 
     function closeCustomizeModal() {
-      applyAccentVariables(customizeData.accentColor);
       const modal = document.getElementById('customizeModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    function addDraftRole() {
-      const nameInput = document.getElementById('newRoleNameInput');
-      const emojiInput = document.getElementById('newRoleEmojiInput');
-      const colorInput = document.getElementById('newRoleColorInput');
-
-      const name = nameInput.value.trim();
-      if (!name) {
-        showToast('اكتب اسم الرتبة أولاً', 'error');
-        nameInput.focus();
-        return;
-      }
-
-      draftRoles.push({
-        id: `role-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        name,
-        emoji: emojiInput.value.trim(),
-        color: isValidHex(colorInput.value) ? colorInput.value : '#4ade80',
-      });
-
-      nameInput.value = '';
-      emojiInput.value = '';
-      renderDraftRoles();
-      showToast(`تمت إضافة رتبة "${name}"`, 'success');
+    function setAccentPreset(hex) {
+      document.getElementById('custAccentColor').value = hex;
+      applyAccentColor(hex);
     }
 
-    function editDraftRoleField(index, field, value) {
-      if (!draftRoles[index]) return;
-      if (field === 'color') {
-        draftRoles[index].color = isValidHex(value) ? value : '#4ade80';
+    function renderRolesEditorList(roles) {
+      const container = document.getElementById('rolesEditorList');
+      container.innerHTML = roles.map((r, idx) => `
+        <div class="role-row flex flex-wrap sm:flex-nowrap items-center gap-2 bg-trg-850 border border-white/10 rounded-xl p-2.5" data-idx="${idx}">
+          <input type="color" value="${escapeHtml(r.color || '#22c55e')}" class="role-color w-9 h-9 rounded-lg bg-trg-950 border border-white/15 cursor-pointer shrink-0" />
+          <input type="text" value="${escapeHtml(r.name || '')}" placeholder="اسم الرتبة" class="role-name flex-1 bg-trg-950 text-white border border-white/15 rounded-lg px-3 py-1.5 text-xs font-bold outline-none" />
+          <input type="text" value="${escapeHtml(r.icon || '')}" placeholder="إيموجي" class="role-icon w-20 bg-trg-950 text-white border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-center outline-none" />
+          <button type="button" onclick="this.parentElement.remove()" title="حذف الرتبة" class="px-2.5 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-trg-750">✕</button>
+        </div>
+      `).join('');
+    }
+
+    function addRoleRow() {
+      const container = document.getElementById('rolesEditorList');
+      const row = document.createElement('div');
+      row.className = 'role-row flex flex-wrap sm:flex-nowrap items-center gap-2 bg-trg-850 border border-white/10 rounded-xl p-2.5';
+      row.innerHTML = `
+        <input type="color" value="#4ade80" class="role-color w-9 h-9 rounded-lg bg-trg-950 border border-white/15 cursor-pointer shrink-0" />
+        <input type="text" value="" placeholder="اسم الرتبة الجديدة" class="role-name flex-1 bg-trg-950 text-white border border-white/15 rounded-lg px-3 py-1.5 text-xs font-bold outline-none" />
+        <input type="text" value="" placeholder="إيموجي" class="role-icon w-20 bg-trg-950 text-white border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-center outline-none" />
+        <button type="button" onclick="this.parentElement.remove()" title="حذف الرتبة" class="px-2.5 py-1.5 rounded-lg text-xs text-rose-400 hover:bg-trg-750">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function handleCustomizeSubmit(e) {
+      e.preventDefault();
+      const rows = [...document.querySelectorAll('#rolesEditorList .role-row')];
+      const roles = rows.map(row => ({
+        color: row.querySelector('.role-color').value,
+        name: row.querySelector('.role-name').value.trim(),
+        icon: row.querySelector('.role-icon').value.trim(),
+      })).filter(r => r.name !== '');
+
+      profileData = {
+        displayName: document.getElementById('custName').value.trim() || INITIAL_PROFILE.displayName,
+        brandName: document.getElementById('custBrand').value.trim() || INITIAL_PROFILE.brandName,
+        tag: document.getElementById('custTag').value.trim() || INITIAL_PROFILE.tag,
+        code: document.getElementById('custCode').value.trim(),
+        roleBadge: document.getElementById('custRoleBadge').value.trim(),
+        portalTitle: document.getElementById('custPortalTitle').value.trim() || INITIAL_PROFILE.portalTitle,
+        avatar: document.getElementById('custAvatar').value.trim() || DEFAULT_AVATAR,
+        accentHex: document.getElementById('custAccentColor').value || '#22c55e',
+        roles,
+      };
+
+      persistProfile();
+      closeCustomizeModal();
+      showToast('تم حفظ الهوية واللون والرتب', 'success');
+    }
+
+    function resetProfileDefaults() {
+      profileData = cloneData(INITIAL_PROFILE);
+      persistProfile();
+      openCustomizeModal();
+      showToast('تمت استعادة الهوية واللون والرتب الافتراضية', 'success');
+    }
+
+    /* --- إدارة المخالفات --- */
+    function syncFormTypeOptions() {
+      const cat = document.getElementById('formCategory').value;
+      const typeSelect = document.getElementById('formPunishmentType');
+      const minutesBox = document.getElementById('minutesFieldBox');
+
+      if (cat === 'fight' && typeSelect.value === 'jail') typeSelect.value = 'fight_ban';
+      else if (cat !== 'fight' && typeSelect.value === 'fight_ban') typeSelect.value = 'jail';
+
+      if (typeSelect.value === 'escalate') {
+        minutesBox.classList.add('opacity-40', 'pointer-events-none');
+        document.getElementById('formMinutes').value = '0';
       } else {
-        draftRoles[index][field] = value;
+        minutesBox.classList.remove('opacity-40', 'pointer-events-none');
       }
     }
 
-    function moveDraftRole(index, direction) {
-      const targetIndex = index + direction;
-      if (targetIndex < 0 || targetIndex >= draftRoles.length) return;
-      const temp = draftRoles[index];
-      draftRoles[index] = draftRoles[targetIndex];
-      draftRoles[targetIndex] = temp;
-      renderDraftRoles();
+    function openAddModal() {
+      document.getElementById('ruleModalTitle').textContent = 'إضافة مخالفة جديدة';
+      document.getElementById('formRuleId').value = '';
+      document.getElementById('formTitle').value = '';
+      document.getElementById('formCategory').value = 'general';
+      document.getElementById('formPunishmentType').value = 'jail';
+      document.getElementById('formMinutes').value = '30';
+      document.getElementById('formMute').value = '';
+      document.getElementById('formNote').value = '';
+      syncFormTypeOptions();
+
+      const modal = document.getElementById('ruleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('formTitle').focus();
     }
 
-    function removeDraftRole(index) {
-      draftRoles.splice(index, 1);
-      renderDraftRoles();
+    function openEditModal(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+
+      document.getElementById('ruleModalTitle').textContent = 'تعديل المخالفة';
+      document.getElementById('formRuleId').value = rule.id;
+      document.getElementById('formTitle').value = rule.title;
+      document.getElementById('formCategory').value = rule.category;
+      document.getElementById('formPunishmentType').value = rule.punishmentType || (rule.category === 'fight' ? 'fight_ban' : 'jail');
+      document.getElementById('formMinutes').value = rule.minutes ?? 0;
+      document.getElementById('formMute').value = rule.mute || '';
+      document.getElementById('formNote').value = rule.note || '';
+      syncFormTypeOptions();
+
+      const modal = document.getElementById('ruleModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('formTitle').focus();
     }
 
-    function renderDraftRoles() {
-      const container = document.getElementById('draftRolesContainer');
-      document.getElementById('draftRolesCountLabel').textContent = `${draftRoles.length} رتب`;
+    function closeRuleModal() {
+      const modal = document.getElementById('ruleModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
 
-      if (draftRoles.length === 0) {
-        container.innerHTML = `<div class="text-center py-4 text-xs text-slate-400 bg-trg-950/60 rounded-xl border border-slate-800">لا توجد رتب مضافة حالياً.</div>`;
+    function handleRuleSubmit(event) {
+      event.preventDefault();
+      const idVal = document.getElementById('formRuleId').value;
+      const title = document.getElementById('formTitle').value.trim();
+      const category = document.getElementById('formCategory').value;
+      const punishmentType = document.getElementById('formPunishmentType').value;
+      const minutes = punishmentType === 'escalate' ? 0 : Math.max(0, parseInt(document.getElementById('formMinutes').value, 10) || 0);
+      const mute = document.getElementById('formMute').value.trim();
+      const note = document.getElementById('formNote').value.trim();
+
+      if (!title) {
+        showToast('يرجى إدخال اسم التهمة', 'error');
         return;
       }
 
-      container.innerHTML = draftRoles.map((role, idx) => `
-        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-trg-950/85 border border-slate-800 rounded-xl p-2">
-          <input
-            type="color"
-            value="${escapeHtml(role.color)}"
-            oninput="editDraftRoleField(${idx}, 'color', this.value)"
-            title="لون الرتبة"
-            class="w-8 h-8 rounded-lg cursor-pointer bg-trg-900 border border-slate-700 p-0.5 shrink-0"
-          />
-          <input
-            type="text"
-            value="${escapeHtml(role.name)}"
-            oninput="editDraftRoleField(${idx}, 'name', this.value)"
-            placeholder="اسم الرتبة"
-            class="flex-1 min-w-[120px] bg-trg-900 text-white border border-slate-800 focus:border-neon-400 rounded-lg px-2.5 py-1.5 text-xs font-bold outline-none"
-          />
-          <input
-            type="text"
-            value="${escapeHtml(role.emoji || '')}"
-            oninput="editDraftRoleField(${idx}, 'emoji', this.value)"
-            placeholder="إيموجي"
-            class="w-16 bg-trg-900 text-white border border-slate-800 focus:border-neon-400 rounded-lg px-2 py-1.5 text-xs text-center outline-none"
-          />
-          <div class="flex items-center gap-1 shrink-0">
-            <bu
+      if (idVal) {
+        const idx = rulesData.findIndex(r => r.id === Number(idVal));
+        if (idx !== -1) {
+          rulesData[idx] = { ...rulesData[idx], title, category, punishmentType, minutes, mute, note };
+          showToast('تم تحديث المخالفة بنجاح', 'success');
+        }
+      } else {
+        const nextId = rulesData.length > 0 ? Math.max(...rulesData.map(r => Number(r.id) || 0)) + 1 : 1;
+        rulesData.unshift({ id: nextId, title, category, punishmentType, minutes, mute, note });
+        showToast('تمت إضافة المخالفة بنجاح', 'success');
+      }
+
+      persistRules();
+      applyFilters();
+      closeRuleModal();
+    }
+
+    function promptDeleteRule(ruleId) {
+      const rule = rulesData.find(r => r.id === ruleId);
+      if (!rule) return;
+
+      document.getElementById('confirmTitle').textContent = 'حذف المخالفة';
+      document.getElementById('confirmDesc').textContent = `هل تريد حذف مخالفة "${rule.title}" من القائمة؟`;
+      document.getElementById('confirmBtn').onclick = () => {
+        rulesData = rulesData.filter(r => r.id !== ruleId);
+        persistRules();
+        applyFilters();
+        closeConfirmBox();
+        showToast('تم حذف المخالفة', 'info');
+      };
+
+      const box = document.getElementById('confirmBox');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function openResetModal() {
+      document.getElementById('confirmTitle').textContent = 'استعادة القائمة الافتراضية';
+      document.getElementById('confirmDesc').textContent = 'سيتم استرجاع جميع المخالفات الـ 44 الافتراضية وحذف أي تعديلات أو إضافات محلية. هل تريد المتابعة؟';
+      document.getElementById('confirmBtn').onclick = () => {
+        rulesData = cloneData(INITIAL_RULES);
+        persistRules();
+        resetAllFilters();
+        closeConfirmBox();
+        showToast('تمت استعادة القائمة الافتراضية بنجاح', 'success');
+      };
+
+      const box = document.getElementById('confirmBox');
+      box.classList.remove('hidden');
+      box.classList.add('flex');
+    }
+
+    function closeConfirmBox() {
+      const box = document.getElementById('confirmBox');
+      box.classList.add('hidden');
+      box.classList.remove('flex');
+    }
+
+    function showToast(message, variant = 'success') {
+      const area = document.getElementById('toastArea');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-trg-900 border-white/25 text-white',
+        error: 'bg-rose-950 border-rose-500 text-rose-200',
+        info: 'bg-trg-850 border-white/20 text-slate-100',
+      };
+      const icons = { success: '✅', error: '⚠️', info: 'ℹ️' };
+
+      toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-2xl text-xs sm:text-sm font-bold card-enter max-w-sm ${styles[variant] || styles.success}`;
+      toast.innerHTML = `<span class="shrink-0">${icons[variant] || '✅'}</span><span class="truncate">${escapeHtml(message)}</span>`;
+      area.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      const div = document.createElement('div');
+      div.textContent = String(str);
+      return div.innerHTML;
+    }
+  </script>
+</body>
+</html>
